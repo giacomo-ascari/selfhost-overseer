@@ -1,0 +1,11 @@
+services:
+  dnsupdater:
+    build: ./dnsupdater
+    restart: unless-stopped
+    environment:
+      - PORKBUN_KEY=${PORKBUN_KEY}
+      - PORKBUN_SECRET_KEY=${PORKBUN_SECRET_KEY}
+      - DOMAIN=${DOMAIN}
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    volumes:
+      - /etc/ssl/certs:/etc/ssl/certs:ro
